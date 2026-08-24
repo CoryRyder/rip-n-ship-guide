@@ -37,10 +37,10 @@ features:
 You do not have to read this guide front to back. New players should begin with [Getting Started](/getting-started). If a specific system is confusing, jump directly to it from the sidebar or use search.
 
 <div class="guide-card-grid">
-  <a href="/getting-started"><strong>New Player Path</strong><span>From the main menu through your first saved day.</span></a>
-  <a href="/grading"><strong>Grading Path</strong><span>Prepare cards, order a kit, submit, track, and open returns.</span></a>
-  <a href="/workshop"><strong>Workshop Path</strong><span>Browse, subscribe, refresh, manage, and remove community content safely.</span></a>
-  <a href="/creator-studio/"><strong>Creator Path</strong><span>Build a card set, single card, or custom room and publish it.</span></a>
+  <a href="/rip-n-ship-guide/getting-started"><strong>New Player Path</strong><span>From the main menu through your first saved day.</span></a>
+  <a href="/rip-n-ship-guide/grading"><strong>Grading Path</strong><span>Prepare cards, order a kit, submit, track, and open returns.</span></a>
+  <a href="/rip-n-ship-guide/workshop"><strong>Workshop Path</strong><span>Browse, subscribe, refresh, manage, and remove community content safely.</span></a>
+  <a href="/rip-n-ship-guide/creator-studio/"><strong>Creator Path</strong><span>Build a card set, single card, or custom room and publish it.</span></a>
 </div>
 
 ::: tip Current guide version
