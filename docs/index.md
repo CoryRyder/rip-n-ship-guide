@@ -2,7 +2,6 @@
 layout: home
 
 hero:
-  name: "RIP N SHIP"
   text: "The complete player and creator guide"
   tagline: Learn the room, open packs, protect and grade cards, grow your stream, install Workshop content, and build your own creations.
   image:
