@@ -2,6 +2,8 @@
 
 Creator Studio is the in-game tool for building community content. It is separate from the Workshop manager: creators build here, while players subscribe and manage content from **Workshop** on the main menu.
 
+For the complete versioned list of `.ripset` capabilities and ZIP add-ons, see the [Mod API reference](/mod-api). The current reference is tied to Rip N Ship 0.8.9 and may change with future game updates.
+
 ![Creator Studio project dashboard with Card Set, Single Card, and Room Theme choices](/images/creator-studio/project-dashboard.png)
 
 ## Choose a project type

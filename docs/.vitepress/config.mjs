@@ -24,6 +24,7 @@ export default defineConfig({
       { text: 'Start Playing', link: '/getting-started' },
       { text: 'Gameplay', link: '/gameplay-loop' },
       { text: 'Workshop', link: '/workshop' },
+      { text: 'Mod API', link: '/mod-api' },
       { text: 'Creator Studio', link: '/creator-studio/' },
       { text: 'Help', link: '/troubleshooting' }
     ],
@@ -55,6 +56,7 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: 'Workshop & Mods', link: '/workshop' },
+          { text: 'Mod API (0.8.9)', link: '/mod-api' },
           { text: 'Settings & Custom Rooms', link: '/settings' }
         ]
       },

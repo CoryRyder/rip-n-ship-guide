@@ -2,6 +2,8 @@
 
 The main-menu **Workshop** button is for players. **Creator Studio** is for making content.
 
+Creators building local ZIP add-ons or checking the exact supported fields should use the [Mod API reference](/mod-api). That page documents game version 0.8.9; check it again after every game update because the Early Access API may change.
+
 ## Installing community content
 
 1. Open **Workshop** from the main menu.
@@ -20,6 +22,8 @@ The in-game Workshop screen groups installed content by type and shows its icon,
 - **Unsubscribe:** asks Steam to remove the Workshop item.
 - **Refresh Subscriptions:** rescans completed downloads.
 - **Local File Tools:** installs a supported local mod package or opens the mod folder; most players do not need this section.
+
+Local ZIP creators can find the complete package layout, arcade core list, examples, and current limitations in the [Mod API reference](/mod-api).
 
 ## Card safety
 
