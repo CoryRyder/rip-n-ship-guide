@@ -56,7 +56,7 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: 'Workshop & Mods', link: '/workshop' },
-          { text: 'Mod API (0.8.9)', link: '/mod-api' },
+          { text: 'Mod API (0.8.18)', link: '/mod-api' },
           { text: 'Settings & Custom Rooms', link: '/settings' }
         ]
       },

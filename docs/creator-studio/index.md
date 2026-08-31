@@ -2,9 +2,9 @@
 
 Creator Studio is the in-game tool for building community content. It is separate from the Workshop manager: creators build here, while players subscribe and manage content from **Workshop** on the main menu.
 
-For the complete versioned list of `.ripset` capabilities and ZIP add-ons, see the [Mod API reference](/mod-api). The current reference is tied to Rip N Ship 0.8.9 and may change with future game updates.
+For the complete versioned list of `.ripset` capabilities and ZIP add-ons, see the [Mod API reference](/mod-api). The current reference is tied to Rip N Ship 0.8.18 and may change with future game updates.
 
-![Creator Studio project dashboard with Card Set, Single Card, and Room Theme choices](/images/creator-studio/project-dashboard.png)
+![Creator Studio project dashboard](/images/creator-studio/project-dashboard.png)
 
 ## Choose a project type
 
@@ -15,6 +15,10 @@ Builds a complete collection with base cards, variants, rarities, sealed product
 ### Single Card
 
 Builds one standalone collectible for CardBay. It does not appear in booster packs. You provide its front, back, value, rarity, and finish without creating a full set structure.
+
+### Item
+
+Builds one movable CardBay room prop from a 2D image or optional binary GLB model. You set its price and separate Main Room and Stream Room defaults before publishing. See [CardBay Item projects](/mod-api#cardbay-item-projects) for the current model requirements and controls.
 
 ### Room Theme
 

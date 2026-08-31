@@ -6,6 +6,8 @@ Your editable Creator Studio project lives locally. A Workshop item is the publi
 
 ## Before publishing
 
+For a Card Set:
+
 1. Fix every red issue.
 2. Understand every remaining warning.
 3. Open a visual Test Pack.
@@ -15,11 +17,14 @@ Your editable Creator Studio project lives locally. A Workshop item is the publi
 7. Choose **Save Backup** from the project dashboard.
 8. Increase the project version for an update.
 
+For an Item, replace the pack checks with a clean `.ripset` export/import, a CardBay purchase, and an in-room test of the image or GLB controls. Verify both Main Room and Stream Room defaults before publishing.
+
 ## Workshop preview art
 
 - Card-set icons should be square, ideally 512 x 512.
 - Room themes use their 16:9 background in Creator Studio.
 - When a square Workshop icon is needed for a room theme, the game can place the 16:9 art inside a square image with black letterboxing instead of stretching it.
+- Item projects use their image or rendered GLB thumbnail. Replace that thumbnail in Creator Studio when a different storefront angle reads more clearly.
 - Keep important detail large enough to read in the in-game Workshop list.
 
 ## First publication

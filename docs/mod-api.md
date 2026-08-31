@@ -2,8 +2,12 @@
 
 The Rip N Ship Mod API lets creators add supported community content without changing the game itself. This page explains the formats the game currently understands, what each format can change, and how to package a working mod.
 
-::: danger Version 0.8.9 reference
-This page documents the Mod API included with **Rip N Ship Early Access 0.8.9**. The API is still evolving. A future game update may change or break part of this format, so always confirm your game version and check this page for the latest guide before creating, updating, or troubleshooting a mod.
+::: danger Version 0.8.18 reference
+This page documents the Mod API included with **Rip N Ship Early Access 0.8.18**. The API is still evolving. A future game update may change or break part of this format, so always confirm your game version and check this page for the latest guide before creating, updating, or troubleshooting a mod.
+:::
+
+::: tip What changed since the 0.8.9 reference
+Creator Studio can now build **Item** projects: standalone image or binary GLB props that players buy from CardBay and place in their rooms. The `.ripset` schema remains version 1, and the ZIP-mod arcade and grading-provider interfaces listed below have not gained new content types.
 :::
 
 ## Choose the correct format
@@ -15,11 +19,12 @@ Rip N Ship currently has two separate creator systems.
 | Custom card set and booster products | `.ripset` | Import through Creator Studio or subscribe in Workshop |
 | One standalone custom card | `.ripset` | Import through Creator Studio or subscribe in Workshop |
 | Main-room or Stream-room theme | `.ripset` | Import through Creator Studio or subscribe in Workshop |
+| Movable CardBay room item using an image or GLB model | `.ripset` | Import through Creator Studio or subscribe in Workshop |
 | Supported arcade game | ZIP with `mod.json` | Workshop **Install Mod ZIP** or Steam subscription |
 | Grading-provider artwork | ZIP with `mod.json` | Workshop **Install Mod ZIP** or Steam subscription |
-| Website tab, furniture skin, script, or gameplay plugin | Not currently supported | None |
+| Website tab, replacement for an existing prop, script, or gameplay plugin | Not currently supported | None |
 
-Use **Creator Studio** for cards, packs, effects, audio, and room themes. Use a **ZIP mod** for an arcade game or the limited grading-provider asset system.
+Use **Creator Studio** for cards, packs, effects, audio, room themes, and new CardBay room items. Use a **ZIP mod** for an arcade game or the limited grading-provider asset system.
 
 Do not place a `.ripset` inside a normal mod ZIP for local installation. The two formats use different import paths.
 
@@ -27,7 +32,7 @@ Do not place a `.ripset` inside a normal mod ZIP for local installation. The two
 
 The Mod API is an Early Access feature rather than a permanently frozen standard.
 
-- A package that works in 0.8.9 may need an update after the game changes.
+- A package that works in 0.8.18 may need an update after the game changes.
 - Test against the exact game version you plan to support.
 - Put that tested game version in your mod description or readme.
 - Keep every released ID stable when updating compatible content.
@@ -304,7 +309,7 @@ For most community projects, use Creator Studio or an arcade ZIP rather than thi
 
 ## Creator Studio `.ripset` mods
 
-Creator Studio is the supported editor for custom cards, packs, single cards, and room themes. It validates projects and exports a portable `.ripset` package.
+Creator Studio is the supported editor for custom cards, packs, single cards, room themes, and CardBay room items. It validates projects and exports a portable `.ripset` package.
 
 Start with the [Creator Studio overview](/creator-studio/), then use the [Complete Card Set Guide](/creator-studio/card-sets) and [Odds, Slots & Pools](/creator-studio/odds-slots-pools) for the full visual workflow.
 
@@ -315,6 +320,7 @@ Start with the [Creator Studio overview](/creator-studio/), then use the [Comple
 | Card Set | Complete collection, printings, rarities, packs, odds, prices, effects, and optional room atmosphere |
 | Single Card | One standalone loose CardBay card with no booster packs |
 | Room Theme | Main-room background, Stream-room background, and/or background music |
+| Item | One purchasable CardBay room prop using a 2D image or optional embedded GLB model |
 
 ### What a card-set project can change
 
@@ -461,6 +467,44 @@ At least one background or music file is required. Room themes do not add cards,
 
 Recommended room images are 1920 x 1080. Current music import supports MP3, WAV, OGG, and WebM.
 
+### CardBay Item projects
+
+An Item project creates a standalone room prop rather than a card or sealed product. Players with the project installed can buy copies from the **Items** category in CardBay, arrange them in the Main Room, select owned copies for the Stream Room through WhatchaGot, and sell them back through CardBay.
+
+An Item project can define:
+
+- player-facing title, creator, version, description, and price;
+- a storefront and project thumbnail;
+- either a normal 2D image prop or a binary GLB model;
+- separate default position, size, and rotation for the Main Room and Stream Room;
+- GLB pitch and a per-room creator lock that prevents player repositioning;
+- a portable `.ripset` backup and Steam Workshop release like the other Creator Studio project types.
+
+#### Make an image item
+
+1. From the title screen, open **Creator Studio**.
+2. Open **My Projects** and choose **Item**.
+3. Enter the title, price, creator, version, and description.
+4. Choose **Item image** and select a supported image. Transparent PNG artwork usually works best for a cut-out prop.
+5. Enter each temporary room preview to set the Main Room and Stream Room defaults.
+6. Save the project, then return to **My Projects** to create a backup or publish it.
+7. In a game save, open CardBay, choose **Items**, and buy a copy to test it.
+
+For an image prop, drag it in Creator Studio to set its default position. The wheel rotates it, and Shift + wheel resizes it. In the game, hover the purchased item and use the on-screen controls to move, rotate, or resize that copy.
+
+#### Make a GLB item
+
+Choose **3D model** in the same Item editor and select a binary `.glb` file.
+
+- The file must use the `.glb` binary container, not a separate `.gltf` file.
+- Textures must be embedded inside the GLB. External texture or `.bin` files are not packaged beside it.
+- Creator Studio accepts a GLB up to 100 MB. Use a much smaller optimized model when possible and always prove portability by exporting and reimporting the finished `.ripset`.
+- Creator Studio renders a transparent thumbnail automatically. You can replace the thumbnail image to choose a different CardBay storefront view without replacing the model.
+- The temporary room preview supports left-drag orbit, right-drag position, wheel zoom, yaw, pitch, and a perspective guide for matching the current room background.
+- **Lock Model in This Room** preserves the creator's default transform for that room. Leave it unlocked when players should be able to adjust their own copy.
+
+In the game, an unlocked GLB uses left drag to orbit, right drag to move, and the wheel to zoom. Each purchased copy keeps its own saved placement. The model is a visual room prop only: it cannot add scripts, click actions, menus, or gameplay logic.
+
 ### Supported assets
 
 Current `.ripset` packages support:
@@ -468,13 +512,14 @@ Current `.ripset` packages support:
 ```text
 Images: PNG, JPG, JPEG, WebP, AVIF, GIF, BMP
 Audio:  MP3, MPEG, WAV, OGG, WebM
+Models: Binary GLB with embedded textures (Item projects only)
 ```
 
 Creator Studio collects the project's assets into the exported `.ripset` so the installed project does not need to fetch them while playing.
 
 ### Current package limits
 
-| Limit | Version 0.8.9 value |
+| Limit | Version 0.8.18 value |
 | --- | ---: |
 | Schema version | 1 |
 | Base cards before a performance warning | 1,000 |
@@ -486,9 +531,11 @@ Creator Studio collects the project's assets into the exported `.ripset` so the 
 | Wrapper images per product | 20 |
 | Products per project | 50 |
 | Packaged assets | 10,200 |
+| Audio file selected in Creator Studio | 50 MB |
+| GLB selected for an Item project | 100 MB |
 | Maximum package size | 1 GB |
 
-These are 0.8.9 limits, not promises for every future version.
+These are 0.8.18 limits, not promises for every future version. Keep assets well below the maximums and test a clean export/import cycle; a file being accepted by the editor does not by itself prove that the complete project is practical to distribute or run.
 
 ### Export and import
 
@@ -496,12 +543,12 @@ To share a Creator Studio project:
 
 1. Fix every red validation issue.
 2. Understand every warning.
-3. Test one visual pack.
-4. Simulate at least 100 packs and preferably 1,000.
+3. Test the project's real player flow: open and simulate packs for a Card Set, buy the loose card for a Single Card, apply both rooms for a Room Theme, or buy and arrange the prop for an Item.
+4. For a Card Set, simulate at least 100 packs and preferably 1,000.
 5. Save until the top button reads green **SAVED**.
 6. Use **Save Backup** or the export action to create a `.ripset`.
 7. Import that file into a clean test project.
-8. Test the project after restarting Rip N Ship.
+8. Restart Rip N Ship and test the installed project again.
 
 The exported `.ripset` contains the project metadata and its packaged assets. Do not open it and rename or replace its internal files. Make changes in Creator Studio and export again.
 
@@ -515,9 +562,9 @@ macOS:   ~/Library/Application Support/rip-n-ship/CustomSets/
 Linux:   ~/.config/rip-n-ship/CustomSets/
 ```
 
-The Installed Sets screen shows the exact location for the current computer.
+The **My Projects** screen shows the installed Creator Studio projects.
 
-Disabling or removing a set prevents new purchases and openings from that source. Cards already owned by the player remain in the save. Reinstalling the same stable set ID reconnects that content on the next refresh.
+Disabling or removing a card project prevents new purchases and openings from that source. Cards already owned by the player remain in the save. An owned Item also keeps its definition ID and placement data, but its art or model cannot render while the matching Item project is unavailable. Reinstalling the same stable project ID reconnects retained content on the next refresh.
 
 Use the portable `.ripset` backup and keep source artwork outside the game's active storage folder.
 
@@ -552,10 +599,10 @@ See [Publishing & Backups](/creator-studio/publishing) for the normal release wo
 
 ## Not currently available to mods
 
-Version 0.8.9 does not expose a supported way to:
+Version 0.8.18 does not expose a supported way to:
 
 - replace the binder model or its table image;
-- replace furniture, tables, or room props;
+- replace official furniture, tables, or existing room props;
 - add a right-click action to an existing object;
 - add a generic website or live web tab;
 - create a URL-launcher mod;
@@ -565,15 +612,16 @@ Version 0.8.9 does not expose a supported way to:
 - change game logic, progression, or save behavior;
 - change official card data or official pack odds;
 - add a texture or sound that no supported manifest field uses;
+- attach behavior, animation logic, or clickable actions to a Creator Studio Item;
 - create a complete arbitrary grading-service workflow.
 
-The ZIP loader may display `website` as a fallback type when no type is supplied. That does not create generic website-mod support. There is no active `url`, `website`, or `homepage` manifest field in 0.8.9.
+The ZIP loader may display `website` as a fallback type when no type is supplied. That does not create generic website-mod support. There is no active `url`, `website`, or `homepage` manifest field in 0.8.18.
 
 If a planned mod is on this list, it needs a future Mod API feature before a community package can implement it.
 
 ---
 
-## Troubleshooting ZIP mods
+## Troubleshooting
 
 ### The ZIP has no `mod.json`
 
@@ -601,6 +649,26 @@ Confirm:
 
 Check the selected core, the actual file format, the expected ROM-set version, and any BIOS requirement. The mod loader confirms the file exists but cannot guarantee that a core can run it.
 
+### A Creator Studio Item is missing from CardBay
+
+Confirm:
+
+1. the project was saved or imported successfully;
+2. the Item has a thumbnail image, or a GLB that generated one;
+3. the project is active in **My Projects**;
+4. CardBay is set to **Buy > Items**;
+5. the game was restarted after installing or updating the project.
+
+Buying an Item creates the room copy. Installing the project alone does not place a free copy into a save.
+
+### A GLB Item is blank or will not import
+
+Confirm that the model is a binary `.glb`, all textures are embedded, and the file is no larger than Creator Studio's displayed limit. Replace the model in Creator Studio rather than adding loose texture or `.bin` files next to the `.ripset`. Before publishing, use **Save Backup**, import that backup on a clean test copy, buy the Item from CardBay, and verify it in the actual room.
+
+### A GLB Item cannot be moved in a room
+
+The creator can lock a GLB separately in the Main Room and Stream Room. If the model was intentionally published as locked, players cannot change that room's transform. If you are the creator and want it adjustable, open the Item project, enter that room preview, unlock the model, increase the project version, and publish the update.
+
 ### A Workshop subscription is missing
 
 1. Wait for Steam to finish downloading it.
@@ -611,7 +679,7 @@ Check the selected core, the actual file format, the expected ROM-set version, a
 
 ---
 
-## Version 0.8.9 release checklist
+## Version 0.8.18 release checklist
 
 Before sharing any mod:
 
@@ -621,9 +689,10 @@ Before sharing any mod:
 4. Install the exported package from a clean copy.
 5. Restart the game and test it again.
 6. Test the actual feature, not only whether Workshop lists it.
-7. State that the mod was tested with **Rip N Ship 0.8.9**.
-8. Check this Mod API page again whenever Rip N Ship updates.
+7. For an Item, buy it from CardBay, test its room controls, and test a clean `.ripset` export/import.
+8. State that the mod was tested with **Rip N Ship 0.8.18**.
+9. Check this Mod API page again whenever Rip N Ship updates.
 
 ::: warning Check for a newer API guide
-This reference is intentionally tied to game version 0.8.9. Future game updates may change IDs, limits, fields, loaders, or supported features and may break older mods. Always use the newest Mod API documentation available for the game version you are targeting.
+This reference is intentionally tied to game version 0.8.18. Future game updates may change IDs, limits, fields, loaders, or supported features and may break older mods. Always use the newest Mod API documentation available for the game version you are targeting.
 :::

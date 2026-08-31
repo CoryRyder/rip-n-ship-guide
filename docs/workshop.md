@@ -2,13 +2,13 @@
 
 The main-menu **Workshop** button is for players. **Creator Studio** is for making content.
 
-Creators building local ZIP add-ons or checking the exact supported fields should use the [Mod API reference](/mod-api). That page documents game version 0.8.9; check it again after every game update because the Early Access API may change.
+Creators building local ZIP add-ons or checking the exact supported fields should use the [Mod API reference](/mod-api). That page documents game version 0.8.18; check it again after every game update because the Early Access API may change.
 
 ## Installing community content
 
 1. Open **Workshop** from the main menu.
 2. Choose **Browse Steam Workshop**.
-3. Subscribe to a card set, grading service, room theme, or supported add-on.
+3. Subscribe to a card set, grading service, room theme, CardBay item, or supported add-on.
 4. Wait for Steam to finish downloading it.
 5. Return to the game and choose **Refresh Subscriptions** if it does not appear automatically.
 

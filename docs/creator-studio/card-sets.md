@@ -1,6 +1,6 @@
 # Complete Card Set Guide
 
-Creator Studio makes card sets, single loose cards, and room themes for Rip N Ship. This guide follows a complete custom card set from prepared image files to a tested Workshop release.
+Creator Studio makes card sets, single loose cards, CardBay room items, and room themes for Rip N Ship. This guide follows a complete custom card set from prepared image files to a tested Workshop release.
 
 The most important rule is simple: work through the sections from top to bottom.
 
@@ -18,10 +18,11 @@ You can save at any time. A red **SAVE** button means the open project has chang
 
 ## 1. Start a project
 
-Open **Creator Studio** from the main menu. The **My Projects** dashboard has four choices:
+Open **Creator Studio** from the main menu. The **My Projects** dashboard has five choices:
 
 - **Card Set** creates a collection with cards, variants, sealed products, and pack odds.
 - **Single Card** creates one standalone loose card for CardBay. It does not appear in packs.
+- **Item** creates one movable CardBay room prop from an image or optional GLB model.
 - **Room Theme** creates main-room and Stream-room backgrounds.
 - **Import Project** opens a local `.ripset` project or backup.
 
